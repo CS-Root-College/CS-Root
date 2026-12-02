@@ -7,7 +7,7 @@ export interface IContactUs extends Document {
     subject: string;
     message: string;
 }
-
+0
 const contactusSchema = new Schema<IContactUs>(
     {
         fullname: {

@@ -27,6 +27,8 @@ import { Dashboard } from "./pages/Dashboard";
 import Resources from "./pages/admin/resources/Resources";
 import ResourceDetails from "./pages/admin/resources/ResourceDetails";
 import AboutUs from "./pages/AboutUs";
+import ContactUs from "./pages/ContactUs";
+import AdminContacts from "./pages/admin/contactUs/GetAllContacts";
 
 function NotFound() {
   return (
@@ -81,18 +83,20 @@ function App() {
               element={<AdminPage isAdmin={user?.role === "admin"} />}
             />
             <Route
-              path="/admin/resources/create"
+              path="/resources/create"
               element={<CreateResource />}
             />
             <Route path="/admin/resources" element={<ResourceManagement />} />
             <Route path="/resources" element={<Resources />} />
             <Route path="/resources/:slug" element={<ResourceDetails />} />
+            <Route path="/admin/contacts" element={<AdminContacts />} />
 
             {/* Notes */}
             <Route path="/resources/notes" element={<Notes />} />
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/settings" element={<Settings />} />
             <Route path="/about" element={<AboutUs />} />
+            <Route path="/contact" element={<ContactUs />} />
 
             {/* 404 */}
             <Route path="*" element={<NotFound />} />

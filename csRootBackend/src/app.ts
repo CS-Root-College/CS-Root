@@ -54,6 +54,7 @@ import compilerRoutes from "./routes/compiler.route";
 import dsaRoutes from "./routes/dsa.route";
 import resourceRoutes from "./routes/resource.route";
 import notesRoutes from "./routes/notes.route";
+import contactRoutes from "./routes/contactus.route";
 
 app.use("/api/v1/users", userRoutes);
 app.use("/api/v1/oauth", githubRoutes);
@@ -61,6 +62,7 @@ app.use("/api/v1/compiler", compilerRoutes);
 app.use("/api/v1/problems", dsaRoutes);
 app.use("/api/v1/resources", resourceRoutes);
 app.use("/api/v1/notes", notesRoutes);
+app.use("/api/v1/contacts", contactRoutes);
 
 import errorHandler from "./utils/errorHandler";
 app.use(errorHandler);
