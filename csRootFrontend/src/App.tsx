@@ -26,6 +26,7 @@ import Notes from "./pages/Notes";
 import { Dashboard } from "./pages/Dashboard";
 import Resources from "./pages/admin/resources/Resources";
 import ResourceDetails from "./pages/admin/resources/ResourceDetails";
+import AboutUs from "./pages/AboutUs";
 
 function NotFound() {
   return (
@@ -91,6 +92,7 @@ function App() {
             <Route path="/resources/notes" element={<Notes />} />
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/settings" element={<Settings />} />
+            <Route path="/about" element={<AboutUs />} />
 
             {/* 404 */}
             <Route path="*" element={<NotFound />} />
