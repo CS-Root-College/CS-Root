@@ -53,7 +53,7 @@ export default function AdminPage({ isAdmin }: AdminPageProps) {
 
           <div className="grid gap-4 sm:grid-cols-2">
             <button
-              onClick={() => navigate("/admin/resources")}
+              onClick={() => navigate("/resources")}
               className="group flex items-center justify-between rounded-2xl border border-white/10 bg-zinc-900/60 p-6 text-left transition hover:border-violet-500/40 hover:bg-zinc-900 sm:p-8"
             >
               <div className="flex items-center gap-5">
