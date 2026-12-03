@@ -29,6 +29,7 @@ import ResourceDetails from "./pages/admin/resources/ResourceDetails";
 import AboutUs from "./pages/AboutUs";
 import ContactUs from "./pages/ContactUs";
 import AdminContacts from "./pages/admin/contactUs/GetAllContacts";
+import SyllabusPage from "./pages/admin/syllabus/Syllabus";
 
 function NotFound() {
   return (
@@ -81,6 +82,10 @@ function App() {
             <Route
               path="/admin"
               element={<AdminPage isAdmin={user?.role === "admin"} />}
+            />
+            <Route
+              path="/admin/syllabus"
+              element={<SyllabusPage/>}
             />
             <Route
               path="/resources/create"
