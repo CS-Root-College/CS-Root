@@ -1,4 +1,3 @@
-
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
 
@@ -18,11 +17,19 @@ import { ForgetPassword } from "./pages/ForgetPassword";
 import { ResetPassword } from "./pages/ResetPassword";
 import AdminPage from "./pages/admin/Admin";
 import CreateResource from "./pages/admin/resources/CreateResource";
+import NotesManagement from "./pages/admin/NotesManagement";
+import ResourceManagement from "./pages/admin/ResourceManagement";
 import Settings from "./pages/Settings";
 
 // Notes page
 import Notes from "./pages/Notes";
 import { Dashboard } from "./pages/Dashboard";
+import Resources from "./pages/admin/resources/Resources";
+import ResourceDetails from "./pages/admin/resources/ResourceDetails";
+import AboutUs from "./pages/AboutUs";
+import ContactUs from "./pages/ContactUs";
+import AdminContacts from "./pages/admin/contactUs/GetAllContacts";
+import SyllabusPage from "./pages/admin/syllabus/Syllabus";
 
 function NotFound() {
   return (
@@ -69,18 +76,32 @@ function App() {
 
             {/* Admin */}
             <Route
+              path="/admin/notes"
+              element={<NotesManagement isAdmin={user?.role === "admin"} />}
+            />
+            <Route
               path="/admin"
               element={<AdminPage isAdmin={user?.role === "admin"} />}
             />
             <Route
-              path="/admin/resources/create"
-              element={<CreateResource isAdmin={user?.role === "admin"} />}
+              path="/admin/syllabus"
+              element={<SyllabusPage/>}
             />
+            <Route
+              path="/resources/create"
+              element={<CreateResource />}
+            />
+            <Route path="/admin/resources" element={<ResourceManagement />} />
+            <Route path="/resources" element={<Resources />} />
+            <Route path="/resources/:slug" element={<ResourceDetails />} />
+            <Route path="/admin/contacts" element={<AdminContacts />} />
 
             {/* Notes */}
             <Route path="/resources/notes" element={<Notes />} />
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/settings" element={<Settings />} />
+            <Route path="/about" element={<AboutUs />} />
+            <Route path="/contact" element={<ContactUs />} />
 
             {/* 404 */}
             <Route path="*" element={<NotFound />} />
